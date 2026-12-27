@@ -1,0 +1,11 @@
+groups:
+  - name: service-health
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "A Prometheus scrape target is down"
+          description: "Target {{ $labels.job }} at {{ $labels.instance }} has been unreachable for 2 minutes."
